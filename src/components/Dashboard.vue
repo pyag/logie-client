@@ -2,22 +2,21 @@
 // import SideBar from './dashboard/Sidebar.vue'
 import MainWindow from './dashboard/MainWindow.vue'
 
-const emit = defineEmits(['logout']);
+const emit = defineEmits(['logout'])
 
 const handleLogout = () => {
-    emit('logout');
-};
+  emit('logout')
+}
 </script>
 
 <template>
-        <div class="flex content-stretch rounded-lg overflow-hidden h-dvh">
-            <!-- <SideBar @logout="handleLogout" /> -->
-            <main class="flex-1 overflow-auto">
-                <MainWindow @logout="handleLogout"/>
-            </main>
-        </div>
-    <!-- </div> -->
+  <div class="flex h-dvh content-stretch overflow-hidden rounded-lg">
+    <!-- <SideBar @logout="handleLogout" /> -->
+    <main class="flex-1 overflow-auto">
+      <MainWindow @logout="handleLogout" />
+    </main>
+  </div>
+  <!-- </div> -->
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

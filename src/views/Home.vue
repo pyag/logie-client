@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { useUserStore } from '@/stores/user';
-import Dashboard from '@/components/Dashboard.vue';
-import FrontPage from '@/components/frontpage/FrontPage.vue';
+import { ref, onMounted } from 'vue'
+import { useUserStore } from '@/stores/user'
+import Dashboard from '@/components/Dashboard.vue'
+import FrontPage from '@/components/frontpage/FrontPage.vue'
 
-const userStore = useUserStore();
-const isLoading = ref(true);
+const userStore = useUserStore()
+const isLoading = ref(true)
 
 const checkLoginStatus = async () => {
-  await userStore.fetchCurrentUser();
-};
+  await userStore.fetchCurrentUser()
+}
 
 const handleLogout = async () => {
-  await userStore.performLogout();
-};
+  await userStore.performLogout()
+}
 
 onMounted(async () => {
   try {
-    await checkLoginStatus();
+    await checkLoginStatus()
   } finally {
-    isLoading.value = false;
+    isLoading.value = false
   }
-});
+})
 </script>
 
 <template>

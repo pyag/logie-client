@@ -5,12 +5,11 @@ import NavBar from './NavBar.vue'
 </script>
 
 <template>
-    <div class="flex flex-col bg-app-surface items-stretch h-full">
-        <NavBar @logout="$emit('logout')"/>
-        <!-- <ToolBar /> -->
-        <FileView />
-    </div>
+  <div class="bg-app-surface flex h-full flex-col items-stretch">
+    <NavBar @logout="$emit('logout')" />
+    <!-- <ToolBar /> -->
+    <FileView />
+  </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>
