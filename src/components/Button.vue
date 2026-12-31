@@ -7,7 +7,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-    btnClass: "text-white py-2 px-3 rounded-xl \
+    btnClass: "text-app-text-inverse py-2 px-3 rounded-xl \
         cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
     disabled: false,
     type: 'submit',
@@ -28,13 +28,7 @@ const emit = defineEmits(['click']);
 
 <style scoped>
 .btnStyle {
-    /* Calm Sky palette (base → hover → active) */
-    --c1: #7FB8FF; /* base */
-    --c2: #5EA8FF; /* hover */
-    --c3: #2B6EDC; /* active/darker */
-
-    background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 50%, var(--c3) 100%);
-    /* background: #36454F; */
+    background: linear-gradient(90deg, var(--app-button-start) 0%, var(--app-button-mid) 50%, var(--app-button-end) 100%);
     background-size: 300% 100%;
     background-position: 100% 50%;
     transition: background-position 1100ms cubic-bezier(.22,.9,.28,1), filter 60ms linear, transform 80ms ease;

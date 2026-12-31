@@ -46,12 +46,12 @@ function toggleVisibility() {
     :modelValue="modelValue"
     @update:modelValue="(value) => emit('update:modelValue', value)">
     <Button type="button" @click="toggleVisibility"
-        extra-classes="!border-none !text-gray-300 hover:!bg-gray-300 !rounded-lg !bg-none !py-0">
+        extra-classes="!border-none !text-app-text-subtle hover:!bg-app-surface-hover !rounded-lg !bg-none !py-0">
         <template v-if="visible">
-            <EyeClosed class="h-5.5 w-5 text-gray-500" stroke-width="1.3"/>
+            <EyeClosed class="h-5.5 w-5 text-app-text-muted" stroke-width="1.3"/>
         </template>
         <template v-else>
-            <Eye class="h-5.5 w-5 text-gray-500" stroke-width="1.3"/>
+            <Eye class="h-5.5 w-5 text-app-text-muted" stroke-width="1.3"/>
         </template>
     </Button>
 </Input>

@@ -244,7 +244,7 @@ async function goBackFolder() {
 </script>
 
 <template>
-    <div class="p-3 flex justify-center bg-gray-200 gap-x-2">
+    <div class="p-3 flex justify-center bg-app-surface-control gap-x-2">
         <Button @click="openFileDialog">Upload Files</Button>
         <Button @click="openCreateFolderModal">Create New Folder</Button>
     </div>
@@ -252,12 +252,12 @@ async function goBackFolder() {
 
     <div class="p-1">
         <div class="relative transition-all duration-200 rounded-lg p-2"
-            :class="{ 'border-2 border-dashed border-blue-500 bg-blue-50/50 dark:bg-blue-950/20': isDragging }"
+            :class="{ 'border-2 border-dashed border-app-accent bg-app-accent-soft/50': isDragging }"
             @dragover.prevent="onDragOver" @dragleave.prevent="onDragLeave" @drop.prevent="onDrop">
             <div v-if="isDragging"
-                class="absolute inset-0 flex items-center justify-center bg-blue-50/40 dark:bg-blue-950/10 pointer-events-none z-10 rounded-lg">
+                class="absolute inset-0 flex items-center justify-center bg-app-accent-soft/40 pointer-events-none z-10 rounded-lg">
                 <span
-                    class="text-blue-600 dark:text-blue-400 font-medium text-lg bg-white dark:bg-zinc-900 px-5 py-2 rounded-full shadow-md border border-blue-200">
+                    class="text-app-accent-strong font-medium text-lg bg-app-surface px-5 py-2 rounded-full shadow-md border border-app-accent-subtle">
                     Drop files to upload here
                 </span>
             </div>

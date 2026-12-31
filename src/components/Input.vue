@@ -17,8 +17,8 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
     inputClazz: `flex-1 border-none outline-none bg-transparent rounded-none focus:outline-none focus:ring-0 py-1 px-2`,
-    divClazz: `flex p-1 border-none border-gray-300 rounded-lg
-    bg-gray-200 focus-within:ring-1 focus-within:ring-gray-300`,
+    divClazz: `flex p-1 border-none border-app-border-strong rounded-lg
+    bg-app-surface-control focus-within:ring-1 focus-within:ring-app-border-strong`,
 
     disabled: false,
     type: "",

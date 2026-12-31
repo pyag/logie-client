@@ -34,9 +34,9 @@ function onAfterLeave() {
                     <div class="modal-title text-sm absolute left-1/2 transform -translate-x-1/2">
                         <Label>{{ modalTitle }}</Label>
                     </div>
-                    <div class="modal-controls ml-auto mr-1 w-4 h-4 bg-red-700 rounded-full flex items-center justify-center">
+                    <div class="modal-controls ml-auto mr-1 w-4 h-4 bg-app-danger-strong rounded-full flex items-center justify-center">
                         <BaseButton @click="closeModal">
-                            <X class="h-3 w-3 text-white" stroke-width="4" />
+                            <X class="h-3 w-3 text-app-text-inverse" stroke-width="4" />
                         </BaseButton>
                     </div>
                 </div>
@@ -50,7 +50,7 @@ function onAfterLeave() {
 
 <style scoped>
 .modal-overlay {
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--app-overlay);
     position: fixed;
     top: 0;
     left: 0;
@@ -61,7 +61,7 @@ function onAfterLeave() {
 }
 
 .modal-content {
-    background: #ffeeff;
+    background: var(--app-modal-surface);
     transition: all 0.3s ease;
 }
 

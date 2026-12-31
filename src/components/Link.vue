@@ -5,7 +5,7 @@ const props = withDefaults(defineProps<{
     extraClasses?: string;
 }>(), {
     href: "#",
-    clazz: "no-underline font-semibold text-blue-600 hover:bg-gray-300 px-1 rounded",
+    clazz: "no-underline font-semibold text-app-accent-strong hover:bg-app-surface-hover px-1 rounded",
     extraClasses: "",
 });
 </script>

@@ -47,12 +47,12 @@ const submitSearch = () => {
                 v-model:modelValue="searchQuery"
                 @keydown.enter="submitSearch"
                 :placeholder="`Search lockers`"
-                :extra-div-classes="`!rounded-full w-full max-w-3xl focus-within:ring-gray-400`"
+                :extra-div-classes="`!rounded-full w-full max-w-3xl focus-within:ring-app-border-strong`"
                 :extra-input-classes="`!py-2 !px-4`">
                 <Button
                     @click="submitSearch"
-                    extra-classes="!border-none !text-black !bg-gray-200 hover:!bg-gray-300 !rounded-full !bg-none">
-                    <Search class="h-6 w-6 text-gray-500" />
+                    extra-classes="!border-none !text-app-text-primary !bg-app-surface-control hover:!bg-app-surface-hover !rounded-full !bg-none">
+                    <Search class="h-6 w-6 text-app-text-muted" />
                 </Button>
             </Input>
         </div>
@@ -64,7 +64,7 @@ const submitSearch = () => {
 <style scoped>
 .gradient-heading {
     display: inline-block;
-    background-image: linear-gradient(270deg, #009F6B, #4169E1, #E52B50);
+    background-image: linear-gradient(270deg, var(--app-brand-start), var(--app-brand-mid), var(--app-brand-end));
     color: transparent;
     -webkit-text-fill-color: transparent;
     -webkit-background-clip: text;

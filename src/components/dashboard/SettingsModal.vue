@@ -108,39 +108,39 @@ async function handleDeleteLocker() {
         <Modal modalTitle="Settings" @close="$emit('close')">
             <div class="settings-stage relative flex w-[calc(100vw-3rem)] max-w-lg lg:max-w-none lg:w-200 min-h-95 lg:min-h-95 mx-0 lg:-mx-6 my-0 lg:-my-4 overflow-hidden lg:overflow-visible">
                 <section class="mobile-settings-menu lg:hidden p-4" :class="{ 'mobile-menu-away': mobileView === 'form' }" aria-label="Settings menu">
-                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Account</p>
-                    <h2 class="mt-1 text-xl font-bold text-gray-900">Settings</h2>
-                    <p class="mt-1 text-sm text-gray-500">Manage your password and locker.</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-app-text-muted">Account</p>
+                    <h2 class="mt-1 text-xl font-bold text-app-text-primary">Settings</h2>
+                    <p class="mt-1 text-sm text-app-text-muted">Manage your password and locker.</p>
 
                     <div class="mt-5 flex flex-col gap-3">
-                        <button type="button" @click="openMobileTab('password')" class="mobile-setting-option group flex w-full items-center gap-3 rounded-xl border border-gray-200 bg-white/80 p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700"><KeyRound class="h-5 w-5" /></span>
+                        <button type="button" @click="openMobileTab('password')" class="mobile-setting-option group flex w-full items-center gap-3 rounded-xl border border-app-border bg-app-surface/80 p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-app-accent-subtle hover:bg-app-accent-soft/70 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-accent">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-app-accent-subtle text-app-accent-strong"><KeyRound class="h-5 w-5" /></span>
                             <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-semibold text-gray-900">Change Password</span>
-                                <span class="mt-0.5 block text-xs text-gray-500">Update your account password</span>
+                                <span class="block text-sm font-semibold text-app-text-primary">Change Password</span>
+                                <span class="mt-0.5 block text-xs text-app-text-muted">Update your account password</span>
                             </span>
-                            <ChevronRight class="h-5 w-5 text-gray-400 transition-transform group-hover:translate-x-0.5" />
+                            <ChevronRight class="h-5 w-5 text-app-text-subtle transition-transform group-hover:translate-x-0.5" />
                         </button>
 
-                        <button type="button" @click="openMobileTab('delete')" class="mobile-setting-option group flex w-full items-center gap-3 rounded-xl border border-red-200 bg-white/80 p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-50/70 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700"><ShieldAlert class="h-5 w-5" /></span>
+                        <button type="button" @click="openMobileTab('delete')" class="mobile-setting-option group flex w-full items-center gap-3 rounded-xl border border-app-danger-border bg-app-surface/80 p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-app-danger hover:bg-app-danger-soft/70 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-danger">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-app-danger-soft text-app-danger-text"><ShieldAlert class="h-5 w-5" /></span>
                             <span class="min-w-0 flex-1">
-                                <span class="block text-sm font-semibold text-gray-900">Delete Locker</span>
-                                <span class="mt-0.5 block text-xs text-gray-500">Permanently remove your locker</span>
+                                <span class="block text-sm font-semibold text-app-text-primary">Delete Locker</span>
+                                <span class="mt-0.5 block text-xs text-app-text-muted">Permanently remove your locker</span>
                             </span>
-                            <ChevronRight class="h-5 w-5 text-red-400 transition-transform group-hover:translate-x-0.5" />
+                            <ChevronRight class="h-5 w-5 text-app-danger transition-transform group-hover:translate-x-0.5" />
                         </button>
                     </div>
                 </section>
 
-                <aside class="hidden lg:flex lg:w-1/3 lg:basis-1/3 lg:shrink-0 border-r border-gray-200 py-4 flex-col bg-gray-50/50">
+                <aside class="hidden lg:flex lg:w-1/3 lg:basis-1/3 lg:shrink-0 border-r border-app-border py-4 flex-col bg-app-surface-subtle/50">
                     <button 
                         @click="currentTab = 'password'"
                         :class="[
                             'w-full text-left pl-4 pr-3 py-3.5 text-sm font-semibold transition-all border-l-4 focus:outline-none cursor-pointer',
                             currentTab === 'password' 
-                                ? 'border-blue-600 bg-blue-200/80 text-blue-700' 
-                                : 'border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                                ? 'border-app-accent-hover bg-app-accent-subtle/80 text-app-accent-strong'
+                                : 'border-transparent text-app-text-muted hover:text-app-text-primary hover:bg-app-surface-muted'
                         ]"
                     >
                         Change Password
@@ -151,8 +151,8 @@ async function handleDeleteLocker() {
                         :class="[
                             'w-full text-left pl-4 pr-3 py-3.5 text-sm font-semibold transition-all border-l-4 focus:outline-none cursor-pointer',
                             currentTab === 'delete' 
-                                ? 'border-red-600 bg-red-200 text-red-700' 
-                                : 'border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                                ? 'border-app-danger-strong bg-app-danger-border text-app-danger-text'
+                                : 'border-transparent text-app-text-muted hover:text-app-text-primary hover:bg-app-surface-muted'
                         ]"
                     >
                         Delete Locker
@@ -160,7 +160,7 @@ async function handleDeleteLocker() {
                 </aside>
 
                 <main class="mobile-settings-form w-full p-4 lg:w-2/3 lg:flex-1 lg:min-w-0 lg:p-6 flex flex-col justify-between" :class="{ 'mobile-form-visible': mobileView === 'form' }">
-                    <button type="button" @click="returnToMobileMenu" class="mb-4 inline-flex w-fit items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 lg:hidden">
+                    <button type="button" @click="returnToMobileMenu" class="mb-4 inline-flex w-fit items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-app-text-secondary transition hover:bg-app-surface-muted hover:text-app-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-accent lg:hidden">
                         <ArrowLeft class="h-4 w-4" />
                         Settings
                     </button>
@@ -195,27 +195,27 @@ async function handleDeleteLocker() {
                                     required
                                 />
                             </div>
-                            <p v-if="errorMessage" class="text-red-700 text-base/5">{{ errorMessage }}</p>
+                            <p v-if="errorMessage" class="text-app-danger-text text-base/5">{{ errorMessage }}</p>
                         </div>
 
-                        <Button type="submit" class="self-end mt-4 bg-blue-600 hover:bg-blue-700 text-white">
+                        <Button type="submit" class="self-end mt-4 bg-app-accent-hover hover:bg-app-accent-strong text-app-text-inverse">
                             Update Password
                         </Button>
                     </form>
 
                     <form v-else @submit.prevent="handleDeleteLocker" class="flex flex-col gap-5 h-full justify-between">
                         <div class="flex flex-col gap-5">
-                            <div class="bg-red-50 border border-red-200 p-4 rounded-md">
+                            <div class="bg-app-danger-soft border border-app-danger-border p-4 rounded-md">
                                 <div class="flex flex-col gap-1">
-                                    <span class="text-sm font-bold text-red-800">Warning: Permanent Action</span>
-                                    <p class="text-xs text-red-700 leading-relaxed">
+                                    <span class="text-sm font-bold text-app-danger-text">Warning: Permanent Action</span>
+                                    <p class="text-xs text-app-danger-strong leading-relaxed">
                                         Deleting this locker is a one-time action. All stored files, passwords, and data will be permanently wiped out. This action cannot be reversed.
                                     </p>
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-1.5">
-                                <Label for="delete-confirm-password" class="text-red-700">Enter Password to Confirm</Label>
+                                <Label for="delete-confirm-password" class="text-app-danger-text">Enter Password to Confirm</Label>
                                 <Password 
                                     id="delete-confirm-password"
                                     v-model="deleteForm.confirmPassword"
@@ -224,10 +224,10 @@ async function handleDeleteLocker() {
                                 />
                             </div>
 
-                            <p v-if="deleteErrorMessage" class="text-red-700 text-base/5">{{ deleteErrorMessage }}</p>
+                            <p v-if="deleteErrorMessage" class="text-app-danger-text text-base/5">{{ deleteErrorMessage }}</p>
                         </div>
 
-                        <Button type="submit" class="self-end bg-red-600! hover:bg-red-700! text-white">
+                        <Button type="submit" class="self-end bg-app-danger! hover:bg-app-danger-strong! text-app-text-inverse">
                             Permanently Delete Locker
                         </Button>
                     </form>

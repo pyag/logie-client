@@ -9,16 +9,16 @@ const active = ref<string>('home');
 const liClass
     = (name: string) =>
     `flex gap-x-2 cursor-pointer rounded-lg p-1.5 pl-3
-    ${active.value !== name ? 'hover:bg-gray-300' : ''}
+    ${active.value !== name ? 'hover:bg-app-surface-hover' : ''}
     transition-colors duration-150
-    ${active.value === name ? 'bg-blue-500 text-white' : ''}`;
+    ${active.value === name ? 'bg-app-accent text-app-text-inverse' : ''}`;
 
 const actionLiClass
     = (name: string) =>
     `flex gap-x-2 cursor-pointer rounded-lg p-1.5 pl-3
-    ${active.value !== name ? 'hover:bg-gray-300' : ''}
+    ${active.value !== name ? 'hover:bg-app-surface-hover' : ''}
     transition-colors duration-150
-    ${active.value === name ? 'bg-red-700 text-white' : ''}`;
+    ${active.value === name ? 'bg-app-danger-strong text-app-text-inverse' : ''}`;
 
 const listItems: { name: string; icon: any }[] = [
     {
@@ -66,7 +66,7 @@ const handleActionClick = (name: string) => {
 </script>
 
 <template>
-    <div class="w-74 bg-gray-200 flex flex-col gap-y-6">
+    <div class="w-74 bg-app-surface-control flex flex-col gap-y-6">
         <!-- <Logo /> -->
         <Label extra-classes="!text-lg pl-6">Menu</Label>
         <ul class="flex flex-col gap-y-1 px-3">

@@ -32,6 +32,6 @@ const props = withDefaults(defineProps<Props>(), {
 }
 
 .branding-div > *:hover {
-    background: oklch(87.2% 0.01 258.338);
+    background: var(--app-surface-hover);
 }
 </style>

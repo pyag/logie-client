@@ -52,11 +52,11 @@ const loginUser = async () => {
 
             <Password :required=true id="password" v-model="password" name="password" placeholder="Password" />
 
-            <div v-if="errorMessage" class="text-red-700 text-base/5">{{ errorMessage }}</div>
+            <div v-if="errorMessage" class="text-app-danger-text text-base/5">{{ errorMessage }}</div>
 
             <Button @click="loginUser" :disabled="loginLoading" extra-classes="!flex !items-center !justify-center">
                 <span v-if="loginLoading" class="flex items-end gap-x-2">
-                    Loging <Ellipsis color="#ffffff" />
+                    Loging <Ellipsis color="var(--app-text-inverse)" />
                 </span>
                 <span v-else>Login</span>
             </Button>

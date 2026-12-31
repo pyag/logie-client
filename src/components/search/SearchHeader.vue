@@ -34,7 +34,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <header class="border-b border-gray-200 bg-white sticky top-0 z-10">
+    <header class="border-b border-app-border bg-app-surface sticky top-0 z-10">
         <div class="flex justify-between items-center px-8 py-4">
             <!-- Logo on the left -->
             <div
@@ -62,7 +62,7 @@ onMounted(async () => {
 
 <style scoped>
 .gradient-heading {
-    background: linear-gradient(270deg, #009F6B, #4169E1, #E52B50);
+    background: linear-gradient(270deg, var(--app-brand-start), var(--app-brand-mid), var(--app-brand-end));
     color: transparent;
     background-clip: text;
 }

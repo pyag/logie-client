@@ -97,11 +97,11 @@ const createLocker = async () => {
         <!-- <Input type="text" id="email" v-model="email" name="email"
         placeholder="Email (optional)" /> -->
 
-        <div v-if="errorMessage" class="text-red-700 text-base/5">{{ errorMessage }}</div>
+        <div v-if="errorMessage" class="text-app-danger-text text-base/5">{{ errorMessage }}</div>
 
         <Button @click="createLocker" :disabled="loading" extra-classes="!flex !items-center !justify-center">
             <span v-if="loading" class="flex items-end gap-x-2">
-                Creating locker <Ellipsis color="#ffffff" />
+                Creating locker <Ellipsis color="var(--app-text-inverse)" />
             </span>
             <span v-else>Create locker</span>
         </Button>

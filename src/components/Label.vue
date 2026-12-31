@@ -5,7 +5,7 @@ const props = withDefaults(defineProps<{
     extraClasses?: string;
 }>(), {
     for: "",
-    clazz: "text-stone-500 font-extrabold text-xs uppercase",
+    clazz: "text-app-text-muted font-extrabold text-xs uppercase",
     extraClasses: "",
 });
 </script>

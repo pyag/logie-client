@@ -38,9 +38,9 @@ function createFolder() {
                     v-model="folderName"
                     type="text"
                     placeholder="Folder Name"
-                    class="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    class="w-full p-2 border border-app-border-strong rounded-md focus:outline-none focus:ring-2 focus:ring-app-accent"
                 />
-                <div v-if="folderName.trim() === ''" class="text-red-500 text-sm">{{ errorMessage }}</div>
+                <div v-if="folderName.trim() === ''" class="text-app-danger text-sm">{{ errorMessage }}</div>
                 <Button @click="createFolder" class="self-end">Create</Button>
             </div>
         </Modal>

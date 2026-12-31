@@ -99,7 +99,7 @@ watch(
             <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                     <h1 class="text-3xl font-bold">Search lockers</h1>
-                    <p class="text-sm text-gray-600 mt-2">Search by locker name and get exact or related matches.</p>
+                    <p class="text-sm text-app-text-secondary mt-2">Search by locker name and get exact or related matches.</p>
                 </div>
             </div>
 
@@ -107,39 +107,39 @@ watch(
                 <Input
                     v-model:modelValue="query"
                     @keydown.enter="handleSubmit"
-                    :extra-div-classes="`!rounded-full w-full md:w-3/4 max-w-3xl focus-within:ring-gray-400`"
+                    :extra-div-classes="`!rounded-full w-full md:w-3/4 max-w-3xl focus-within:ring-app-border-strong`"
                     :extra-input-classes="`!py-2 !px-4`"
                     placeholder="Search lockers by name...">
                     <Button
                         @click="handleSubmit"
-                        extra-classes="!border-none !text-black !bg-gray-200 hover:!bg-gray-300 !rounded-full !bg-none">
+                        extra-classes="!border-none !text-app-text-primary !bg-app-surface-control hover:!bg-app-surface-hover !rounded-full !bg-none">
                         <Search class="h-5 w-5" />
                     </Button>
                 </Input>
             </div>
 
             <div class="space-y-4">
-                <div v-if="loading" class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <p class="text-gray-500">Searching...</p>
+                <div v-if="loading" class="rounded-3xl border border-app-border bg-app-surface p-6 shadow-sm">
+                    <p class="text-app-text-muted">Searching...</p>
                 </div>
 
-                <div v-else-if="errorMessage" class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <p class="text-gray-900 font-semibold">{{ errorMessage }}</p>
-                    <p v-if="!query.trim()" class="text-sm text-gray-500 mt-2">Enter a locker name above and press Enter or click the search icon.</p>
+                <div v-else-if="errorMessage" class="rounded-3xl border border-app-border bg-app-surface p-6 shadow-sm">
+                    <p class="text-app-text-primary font-semibold">{{ errorMessage }}</p>
+                    <p v-if="!query.trim()" class="text-sm text-app-text-muted mt-2">Enter a locker name above and press Enter or click the search icon.</p>
                 </div>
 
-                <div v-else-if="results.length" class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <p class="text-gray-900 font-semibold">Results for "{{ lastSearchQuery }}"</p>
+                <div v-else-if="results.length" class="rounded-3xl border border-app-border bg-app-surface p-6 shadow-sm">
+                    <p class="text-app-text-primary font-semibold">Results for "{{ lastSearchQuery }}"</p>
                     <ul class="mt-4 space-y-3">
                         <li
                             v-for="locker in results"
                             :key="locker.uid"
-                            class="rounded-2xl border border-blue-100 bg-blue-50 transition hover:border-blue-200 hover:bg-blue-100">
+                            class="rounded-2xl border border-app-accent-subtle bg-app-accent-soft transition hover:border-app-accent-subtle hover:bg-app-accent-subtle">
                             <Link
                                 @click.prevent="openLockerFiles(locker.name, locker.uid, locker.root_id)"
                                 clazz="block w-full h-full text-inherit no-underline"
                                 extraClasses="flex items-center gap-x-3 p-4">
-                                <p class="font-medium text-lg text-gray-900">{{ locker.name }}</p>
+                                <p class="font-medium text-lg text-app-text-primary">{{ locker.name }}</p>
                             </Link>
                         </li>
                     </ul>

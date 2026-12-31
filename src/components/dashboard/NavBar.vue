@@ -21,7 +21,7 @@ const submitSearch = () => {
 </script>
 
 <template>
-    <div class="bg-gray-100 w-full flex flex-wrap items-center h-fit gap-x-14 gap-y-3">
+    <div class="bg-app-surface-muted w-full flex flex-wrap items-center h-fit gap-x-14 gap-y-3">
         <div class="pl-6 p-3 content-center order-1">
             <h1 class="text-xl font-bold">
                 {{ userStore.currentUser?.locker_name }}
@@ -31,12 +31,12 @@ const submitSearch = () => {
             <Input
                 v-model:modelValue="searchQuery"
                 @keydown.enter="submitSearch"
-                extra-div-classes="rounded-full! focus-within:ring-blue-200! border-gray-500! border!"
+                extra-div-classes="rounded-full! focus-within:ring-app-accent-subtle! border-app-border-strong! border!"
                 extra-input-classes="pl-5"
                 placeholder="Search other locker...">
                 <Button
                     @click="submitSearch"
-                    extra-classes="!border-none !text-black !bg-gray-200 hover:!bg-gray-300 !rounded-full !bg-none">
+                    extra-classes="!border-none !text-app-text-primary !bg-app-surface-control hover:!bg-app-surface-hover !rounded-full !bg-none">
                     <Search class="h-5 w-5" />
                 </Button>
             </Input>

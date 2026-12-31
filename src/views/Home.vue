@@ -25,7 +25,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="isLoading" class="loading-screen">
+  <div v-if="isLoading" class="loading-screen bg-app-canvas text-app-text-primary">
     <div class="loading-spinner" aria-label="Loading" role="status"></div>
     <p>Checking your session...</p>
   </div>
@@ -44,16 +44,16 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #f7f7f7;
-  color: #1f2937;
+  background: var(--app-canvas);
+  color: var(--app-text-primary);
   font-family: 'Inter', sans-serif;
 }
 
 .loading-spinner {
   width: 42px;
   height: 42px;
-  border: 4px solid #e5e7eb;
-  border-top-color: #3b82f6;
+  border: 4px solid var(--app-border);
+  border-top-color: var(--app-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

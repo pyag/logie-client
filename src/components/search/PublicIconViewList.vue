@@ -36,32 +36,32 @@ function getTypeIcon(type: string) {
 function getTypeClasses(type: string) {
     switch (type) {
         case 'folder':
-            return 'text-amber-500 fill-amber-200';
+            return 'text-app-file-folder fill-app-file-folder-fill';
         case 'video':
-            return 'text-[#EA4335] fill-[#EA4335]/15';
+            return 'text-app-file-video fill-app-file-video/15';
         case 'image':
-            return 'text-indigo-500 fill-indigo-100';
+            return 'text-app-file-image fill-app-file-image/10';
         case 'pdf':
-            return 'text-rose-500 fill-rose-100';
+            return 'text-app-file-pdf fill-app-file-pdf/10';
         default:
-            return 'text-slate-600 fill-slate-100';
+            return 'text-app-file-other fill-app-surface-muted';
     }
 }
 </script>
 
 <template>
-    <div class="rounded-xl bg-gray-50 p-3">
+    <div class="rounded-xl bg-app-surface-subtle p-3">
         <button
             v-if="canGoBack"
             type="button"
-            class="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-100"
+            class="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-sm font-medium text-app-text-secondary shadow-sm transition hover:bg-app-surface-muted"
             @click="emit('back')"
         >
             <span class="text-lg leading-none">..</span>
             Back
         </button>
 
-        <div v-if="!files.data || files.data.length === 0" class="rounded-lg border border-dashed border-slate-300 bg-slate-100 px-3 py-5 text-center text-sm italic text-slate-600">
+        <div v-if="!files.data || files.data.length === 0" class="rounded-lg border border-dashed border-app-border-strong bg-app-surface-muted px-3 py-5 text-center text-sm italic text-app-text-secondary">
             No files found.
         </div>
 
@@ -69,14 +69,14 @@ function getTypeClasses(type: string) {
             <div
                 v-for="file in files.data"
                 :key="file.file_id || file.name"
-                class="group rounded-xl border border-slate-200 bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                class="group rounded-xl border border-app-border bg-app-surface p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
                 <div
                     class="flex cursor-pointer flex-col items-center justify-center text-center"
                     :title="file.name"
                     @click="file.type === 'folder' ? emit('goToFolder', file.file_id, file.name) : emit('view', file.file_id)"
                 >
-                    <div class="mb-2 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100">
+                    <div class="mb-2 flex h-16 w-16 items-center justify-center rounded-2xl bg-app-surface-muted">
                         <component
                             :is="getTypeIcon(file.type)"
                             :class="['h-9 w-9', getTypeClasses(file.type)]"
@@ -84,12 +84,12 @@ function getTypeClasses(type: string) {
                         />
                     </div>
 
-                    <div class="w-full truncate px-1 text-sm font-medium text-slate-800" :title="file.name">
+                    <div class="w-full truncate px-1 text-sm font-medium text-app-text-primary" :title="file.name">
                         {{ file.name }}
                     </div>
-                    <div class="mt-1 inline-flex items-center justify-center text-[10px] uppercase tracking-wide text-slate-500">
+                    <div class="mt-1 inline-flex items-center justify-center text-[10px] uppercase tracking-wide text-app-text-muted">
                         <span>{{ file.type }}</span>
-                        <span v-if="file.type !== 'folder'" class="mx-1.5 text-base leading-none text-slate-400">•</span>
+                        <span v-if="file.type !== 'folder'" class="mx-1.5 text-base leading-none text-app-text-subtle">•</span>
                         <span v-if="file.type !== 'folder'">{{ file.size }}</span>
                     </div>
                 </div>
@@ -97,7 +97,7 @@ function getTypeClasses(type: string) {
                 <div v-if="file.type !== 'folder'" class="mt-3 flex flex-wrap items-center justify-center gap-1.5">
                     <button
                         type="button"
-                        class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-1 text-[10px] font-medium text-slate-700 transition hover:bg-slate-100"
+                        class="inline-flex items-center gap-1 rounded-md border border-app-border bg-app-surface-subtle px-1.5 py-1 text-[10px] font-medium text-app-text-secondary transition hover:bg-app-surface-muted"
                         @click.stop="emit('view', file.file_id)"
                         title="View"
                     >
@@ -106,7 +106,7 @@ function getTypeClasses(type: string) {
                     </button>
                     <button
                         type="button"
-                        class="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-1.5 py-1 text-[10px] font-medium text-blue-700 transition hover:bg-blue-100"
+                        class="inline-flex items-center gap-1 rounded-md border border-app-accent-subtle bg-app-accent-soft px-1.5 py-1 text-[10px] font-medium text-app-accent-strong transition hover:bg-app-accent-subtle"
                         @click.stop="emit('download', file.file_id, file.name)"
                         title="Download"
                     >

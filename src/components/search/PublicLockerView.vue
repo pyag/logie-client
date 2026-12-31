@@ -174,7 +174,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white flex flex-col">
+    <div class="min-h-screen bg-app-surface flex flex-col">
         <SearchHeader />
         
         <div class="flex-1 px-6 py-8">
@@ -185,13 +185,13 @@ onMounted(async () => {
                         <Input
                             v-model:modelValue="query"
                             @keydown.enter="handleSubmit"
-                            :extra-div-classes="`!rounded-full w-full focus-within:ring-gray-400`"
+                            :extra-div-classes="`!rounded-full w-full focus-within:ring-app-border-strong`"
                             :extra-input-classes="`!py-2 !px-4`"
                             placeholder="Search lockers by name...">
                             <Button
                                 type="button"
                                 @click="handleSubmit"
-                                extra-classes="!border-none !text-black !bg-gray-200 hover:!bg-gray-300 !rounded-full !bg-none">
+                                extra-classes="!border-none !text-app-text-primary !bg-app-surface-control hover:!bg-app-surface-hover !rounded-full !bg-none">
                                 <Search class="h-5 w-5" />
                             </Button>
                         </Input>
@@ -202,19 +202,19 @@ onMounted(async () => {
                 <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
                         <h1 class="text-3xl font-bold">{{ lockername }}'s Files</h1>
-                        <p class="text-sm text-gray-600 mt-2">Browsing public files • Download available</p>
-                        <p class="text-xs text-gray-500 mt-1">Current path: {{ currentPath }}</p>
+                        <p class="text-sm text-app-text-secondary mt-2">Browsing public files • Download available</p>
+                        <p class="text-xs text-app-text-muted mt-1">Current path: {{ currentPath }}</p>
                     </div>
                 </div>
 
                 <!-- Error message -->
-                <div v-if="errorMessage" class="rounded-3xl border border-red-200 bg-red-50 p-6">
-                    <p class="text-red-900 font-semibold">{{ errorMessage }}</p>
+                <div v-if="errorMessage" class="rounded-3xl border border-app-danger-border bg-app-danger-soft p-6">
+                    <p class="text-app-danger-text font-semibold">{{ errorMessage }}</p>
                 </div>
 
                 <!-- Loading state -->
-                <div v-if="loading" class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-                    <p class="text-gray-500">Loading files...</p>
+                <div v-if="loading" class="rounded-3xl border border-app-border bg-app-surface p-6 shadow-sm">
+                    <p class="text-app-text-muted">Loading files...</p>
                 </div>
 
                 <!-- File list (only show if loaded and no error) -->
