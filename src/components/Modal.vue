@@ -68,6 +68,8 @@ function onAfterLeave() {
 
 .modal-content {
   background: var(--app-modal-surface);
+  border: 1px solid var(--app-modal-border);
+  box-shadow: var(--app-modal-shadow);
   transition: all 0.3s ease;
 }
 
@@ -90,10 +92,12 @@ function onAfterLeave() {
 .modal-leave-to {
   opacity: 0;
 }
+
 .modal-enter-active,
 .modal-leave-active {
   transition: all 0.3s ease;
 }
+
 .modal-enter-from .modal-content,
 .modal-leave-to .modal-content {
   -webkit-transform: scale(1.1);

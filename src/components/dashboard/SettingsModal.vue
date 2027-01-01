@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { ArrowLeft, ChevronRight, KeyRound, ShieldAlert } from 'lucide-vue-next'
+import { ArrowLeft, ChevronRight, KeyRound, Moon, Palette, ShieldAlert, Sun } from 'lucide-vue-next'
 import Modal from '@/components/Modal.vue'
 import Label from '@/components/Label.vue'
 import Password from '@/components/Password.vue'
 import Button from '@/components/Button.vue'
 import { isPasswordValid } from '@/logic/pwd'
 import { clearFolderPath, clearParentId } from '@/logic/fpath'
+import { useThemeStore } from '@/stores/theme'
 
 import { changePassword, deleteLocker } from '@/api/user'
 
@@ -14,12 +15,13 @@ const emit = defineEmits(['close'])
 
 const errorMessage = ref('')
 const deleteErrorMessage = ref('')
+const themeStore = useThemeStore()
 
 // Tab Management
-const currentTab = ref<'password' | 'delete'>('password')
+const currentTab = ref<'password' | 'delete' | 'theme'>('password')
 const mobileView = ref<'menu' | 'form'>('menu')
 
-function openMobileTab(tab: 'password' | 'delete') {
+function openMobileTab(tab: 'password' | 'delete' | 'theme') {
   currentTab.value = tab
   mobileView.value = 'form'
 }
@@ -122,9 +124,32 @@ async function handleDeleteLocker() {
             Account
           </p>
           <h2 class="text-app-text-primary mt-1 text-xl font-bold">Settings</h2>
-          <p class="text-app-text-muted mt-1 text-sm">Manage your password and locker.</p>
+          <p class="text-app-text-muted mt-1 text-sm">
+            Manage your password, locker, and appearance.
+          </p>
 
           <div class="mt-5 flex flex-col gap-3">
+            <button
+              type="button"
+              class="mobile-setting-option group border-app-border bg-app-surface/80 hover:border-app-accent-subtle hover:bg-app-accent-soft/70 focus-visible:outline-app-accent flex w-full items-center gap-3 rounded-xl border p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
+              @click="openMobileTab('theme')"
+            >
+              <span
+                class="bg-app-accent-subtle text-app-accent-strong flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+              >
+                <Palette class="h-5 w-5" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="text-app-text-primary block text-sm font-semibold">Theme</span>
+                <span class="text-app-text-muted mt-0.5 block text-xs"
+                  >Choose light or dark appearance</span
+                >
+              </span>
+              <ChevronRight
+                class="text-app-text-subtle h-5 w-5 transition-transform group-hover:translate-x-0.5"
+              />
+            </button>
+
             <button
               type="button"
               class="mobile-setting-option group border-app-border bg-app-surface/80 hover:border-app-accent-subtle hover:bg-app-accent-soft/70 focus-visible:outline-app-accent flex w-full items-center gap-3 rounded-xl border p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -132,8 +157,9 @@ async function handleDeleteLocker() {
             >
               <span
                 class="bg-app-accent-subtle text-app-accent-strong flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                ><KeyRound class="h-5 w-5"
-              /></span>
+              >
+                <KeyRound class="h-5 w-5" />
+              </span>
               <span class="min-w-0 flex-1">
                 <span class="text-app-text-primary block text-sm font-semibold"
                   >Change Password</span
@@ -154,8 +180,9 @@ async function handleDeleteLocker() {
             >
               <span
                 class="bg-app-danger-soft text-app-danger-text flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                ><ShieldAlert class="h-5 w-5"
-              /></span>
+              >
+                <ShieldAlert class="h-5 w-5" />
+              </span>
               <span class="min-w-0 flex-1">
                 <span class="text-app-text-primary block text-sm font-semibold">Delete Locker</span>
                 <span class="text-app-text-muted mt-0.5 block text-xs"
@@ -172,6 +199,18 @@ async function handleDeleteLocker() {
         <aside
           class="border-app-border bg-app-surface-subtle/50 hidden flex-col border-r py-4 lg:flex lg:w-1/3 lg:shrink-0 lg:basis-1/3"
         >
+          <button
+            :class="[
+              'w-full cursor-pointer border-l-4 py-3.5 pr-3 pl-4 text-left text-sm font-semibold transition-all focus:outline-none',
+              currentTab === 'theme'
+                ? 'border-app-accent-hover bg-app-accent-subtle/80 text-app-accent-strong'
+                : 'text-app-text-muted hover:text-app-text-primary hover:bg-app-surface-muted border-transparent',
+            ]"
+            @click="currentTab = 'theme'"
+          >
+            Theme
+          </button>
+
           <button
             :class="[
               'w-full cursor-pointer border-l-4 py-3.5 pr-3 pl-4 text-left text-sm font-semibold transition-all focus:outline-none',
@@ -199,7 +238,10 @@ async function handleDeleteLocker() {
 
         <main
           class="mobile-settings-form flex w-full flex-col justify-between p-4 lg:w-2/3 lg:min-w-0 lg:flex-1 lg:p-6"
-          :class="{ 'mobile-form-visible': mobileView === 'form' }"
+          :class="{
+            'mobile-form-visible': mobileView === 'form',
+            'mobile-theme-view': currentTab === 'theme',
+          }"
         >
           <button
             type="button"
@@ -209,6 +251,56 @@ async function handleDeleteLocker() {
             <ArrowLeft class="h-4 w-4" />
             Settings
           </button>
+          <section v-if="currentTab === 'theme'" class="space-y-4">
+            <div>
+              <h2 class="text-app-text-primary text-xl font-bold">Theme</h2>
+              <p class="text-app-text-muted mt-1 text-sm">Choose how Logie looks on this device.</p>
+            </div>
+
+            <div
+              class="border-app-border bg-app-surface flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <p class="text-app-text-primary text-sm font-semibold">Appearance</p>
+                <p class="text-app-text-muted mt-1 text-xs">Your choice is saved on this device.</p>
+              </div>
+              <div
+                class="border-app-border bg-app-surface-muted inline-flex self-start rounded-lg border p-1"
+                role="group"
+                aria-label="Theme preference"
+              >
+                <button
+                  type="button"
+                  class="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors"
+                  :class="
+                    themeStore.mode === 'light'
+                      ? 'bg-app-surface text-app-text-primary'
+                      : 'text-app-text-muted hover:text-app-text-primary'
+                  "
+                  :aria-pressed="themeStore.mode === 'light'"
+                  @click="themeStore.setTheme('light')"
+                >
+                  <Sun class="h-4 w-4" />
+                  Light
+                </button>
+                <button
+                  type="button"
+                  class="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors"
+                  :class="
+                    themeStore.mode === 'dark'
+                      ? 'bg-app-surface text-app-text-primary'
+                      : 'text-app-text-muted hover:text-app-text-primary'
+                  "
+                  :aria-pressed="themeStore.mode === 'dark'"
+                  @click="themeStore.setTheme('dark')"
+                >
+                  <Moon class="h-4 w-4" />
+                  Dark
+                </button>
+              </div>
+            </div>
+          </section>
+
           <form
             v-if="currentTab === 'password'"
             class="flex h-full flex-col justify-between gap-5"
@@ -249,14 +341,14 @@ async function handleDeleteLocker() {
 
             <Button
               type="submit"
-              class="bg-app-accent-hover hover:bg-app-accent-strong text-app-text-inverse mt-4 self-end"
+              class="bg-app-accent-hover hover:bg-app-accent-strong text-app-button-label mt-4 self-end"
             >
               Update Password
             </Button>
           </form>
 
           <form
-            v-else
+            v-else-if="currentTab === 'delete'"
             class="flex h-full flex-col justify-between gap-5"
             @submit.prevent="handleDeleteLocker"
           >
@@ -292,7 +384,7 @@ async function handleDeleteLocker() {
 
             <Button
               type="submit"
-              class="bg-app-danger! hover:bg-app-danger-strong! text-app-text-inverse self-end"
+              class="bg-app-danger-action! hover:bg-app-danger-action-hover! text-app-button-label! self-end bg-none!"
             >
               Permanently Delete Locker
             </Button>
@@ -320,6 +412,10 @@ async function handleDeleteLocker() {
   position: absolute;
   inset: 0;
   width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   opacity: 1;
   transform: translateX(0);
 }
@@ -345,6 +441,11 @@ async function handleDeleteLocker() {
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
+}
+
+.mobile-settings-form.mobile-theme-view {
+  justify-content: flex-start;
+  gap: 1rem;
 }
 
 @media (min-width: 64rem) {

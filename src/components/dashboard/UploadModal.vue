@@ -108,7 +108,7 @@ function uploadAll() {
           </Button>
           <Button
             :disabled="uploading"
-            btn-class="text-app-text-inverse py-2 px-3 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed !bg-app-danger hover:!bg-app-danger-strong !bg-none"
+            btn-class="text-app-button-label py-2 px-3 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed !bg-app-danger-action hover:!bg-app-danger-action-hover !bg-none"
             @click="clearAllFiles"
           >
             Clear

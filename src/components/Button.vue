@@ -8,7 +8,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   btnClass:
-    'text-app-text-inverse py-2 px-3 rounded-xl \
+    'text-app-button-label py-2 px-3 rounded-xl \
         cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
   disabled: false,
   type: 'submit',
